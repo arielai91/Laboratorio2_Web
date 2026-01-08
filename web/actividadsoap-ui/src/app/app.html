@@ -1,0 +1,97 @@
+<div class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">SOA + SOAP</p>
+      <h1>Administracion de productos</h1>
+      <p class="subtitle">Gestiona tipos y productos desde una sola pantalla.</p>
+    </div>
+    <div class="status" *ngIf="status">{{ status }}</div>
+  </header>
+
+  <section class="panel">
+    <h2>Tipos de producto</h2>
+    <form class="form-row" (ngSubmit)="saveTipo()">
+      <input type="hidden" [(ngModel)]="tipoForm.id" name="tipoId" />
+      <label>
+        Tipo
+        <input type="text" [(ngModel)]="tipoForm.tipo" name="tipo" required />
+      </label>
+      <button type="submit">{{ tipoForm.id > 0 ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="ghost" (click)="tipoForm = { id: 0, tipo: '' }">Limpiar</button>
+    </form>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tipo of tipos">
+          <td>{{ tipo.id }}</td>
+          <td>{{ tipo.tipo }}</td>
+          <td class="actions">
+            <button type="button" class="ghost" (click)="editTipo(tipo)">Editar</button>
+            <button type="button" class="danger" (click)="deleteTipo(tipo.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Productos</h2>
+    <form class="form-grid" (ngSubmit)="saveProducto()">
+      <input type="hidden" [(ngModel)]="productoForm.id" name="productoId" />
+      <label>
+        Tipo
+        <select [(ngModel)]="productoForm.idTipo" name="idTipo" required>
+          <option [ngValue]="0" disabled>Selecciona</option>
+          <option *ngFor="let tipo of tipos" [ngValue]="tipo.id">{{ tipo.tipo }}</option>
+        </select>
+      </label>
+      <label>
+        Descripcion
+        <input type="text" [(ngModel)]="productoForm.descripcion" name="descripcion" required />
+      </label>
+      <label>
+        Valor
+        <input type="number" [(ngModel)]="productoForm.valor" name="valor" step="0.01" required />
+      </label>
+      <label>
+        Costo
+        <input type="number" [(ngModel)]="productoForm.costo" name="costo" step="0.01" required />
+      </label>
+      <div class="button-row">
+        <button type="submit">{{ productoForm.id > 0 ? 'Actualizar' : 'Crear' }}</button>
+        <button type="button" class="ghost" (click)="productoForm = { id: 0, idTipo: 0, descripcion: '', valor: 0, costo: 0 }">Limpiar</button>
+      </div>
+    </form>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+          <th>Valor</th>
+          <th>Costo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of productos">
+          <td>{{ producto.id }}</td>
+          <td>{{ producto.idTipo }}</td>
+          <td>{{ producto.descripcion }}</td>
+          <td>{{ producto.valor }}</td>
+          <td>{{ producto.costo }}</td>
+          <td class="actions">
+            <button type="button" class="ghost" (click)="editProducto(producto)">Editar</button>
+            <button type="button" class="danger" (click)="deleteProducto(producto.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

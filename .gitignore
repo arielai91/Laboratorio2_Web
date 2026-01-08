@@ -1,0 +1,34 @@
+# Build outputs
+bin/
+obj/
+
+# Rider/VS/VS Code
+.idea/
+.vs/
+.vscode/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Publish
+publish/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Environment files
+.env
+
+# OS
+Thumbs.db
+Desktop.ini
+
+README.md

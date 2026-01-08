@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --accent: #cb7321;
+  --muted: #5b4a2f;
+  --panel: #fff6e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #fff5e3, #f4ead3 55%, #e8dcc5 100%);
+  color: #2e2618;
+}
